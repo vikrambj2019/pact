@@ -27,8 +27,9 @@ def audit(stream_file: Path) -> dict:
             e = json.loads(line)
         except json.JSONDecodeError:
             continue
-        msg = e.get("message") or {}
-        for block in msg.get("content") or []:
+        msg = e.get("message") if isinstance(e, dict) else None
+        content = msg.get("content") if isinstance(msg, dict) else None
+        for block in content if isinstance(content, list) else []:
             if not isinstance(block, dict):
                 continue
             if block.get("type") == "tool_use":

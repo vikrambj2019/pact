@@ -112,6 +112,10 @@ def _extract_report(text: str) -> dict:
 
 def run_agent(agent_id: str, lane: str, focus: str, board_summary: str, base: str, audit_dir: Path,
               timeout_s: int = 1500) -> dict:
+    raw = audit_dir / f"{agent_id}.stream.jsonl"
+    branch = CONFIG["candidate_prefix"] + agent_id
+    if _result_event(raw):  # resume: this agent already finished in an earlier attempt of the run
+        return _collect(agent_id, lane, focus, branch, base, raw, None, "resumed", 0)
     wt, branch = make_worktree(agent_id, base)
     audit_dir.mkdir(parents=True, exist_ok=True)
     tools = CONFIG["agent_tools"]
@@ -129,7 +133,6 @@ def run_agent(agent_id: str, lane: str, focus: str, board_summary: str, base: st
            "--settings", json.dumps(settings_for(wt)),
            "--no-session-persistence",
            "--allowedTools", *allowed, "--disallowedTools", *disallowed]
-    raw = audit_dir / f"{agent_id}.stream.jsonl"
     t0 = time.time()
     with raw.open("w") as fh:
         try:
@@ -138,26 +141,41 @@ def run_agent(agent_id: str, lane: str, focus: str, board_summary: str, base: st
             rc = proc.returncode
         except subprocess.TimeoutExpired:
             rc = "timeout"
-    events = []
-    for line in raw.read_text().splitlines():
-        try:
-            events.append(json.loads(line))
-        except json.JSONDecodeError:
-            pass
-    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
-    report = _extract_report(result.get("result", ""))
+    return _collect(agent_id, lane, focus, branch, base, raw, wt, rc, round(time.time() - t0))
 
-    # Orchestrator, not the agent, turns edits into a commit.
-    status = git("status", "--porcelain", cwd=wt)
+
+def _result_event(raw: Path) -> dict:
+    if not raw.exists():
+        return {}
+    for line in reversed(raw.read_text().splitlines()):
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(e, dict) and e.get("type") == "result":
+            return e
+    return {}
+
+
+def _collect(agent_id, lane, focus, branch, base, raw, wt, rc, seconds) -> dict:
+    result = _result_event(raw)
+    report = _extract_report(result.get("result", ""))
+    status = ""
     committed = False
-    if status.strip() and report.get("kind") == "pr" and not CONFIG["lanes"][lane].get("read_only"):
-        git("add", "-A", cwd=wt)
-        env = {**os.environ, "GIT_AUTHOR_NAME": f"swarm-{agent_id}", "GIT_AUTHOR_EMAIL": f"{agent_id}@swarm.invalid",
-               "GIT_COMMITTER_NAME": "swarm-queue", "GIT_COMMITTER_EMAIL": "queue@swarm.invalid"}
-        msg = f"[{lane}] {report.get('title', 'change')}\n\n{report.get('summary', '')}\n\nagent: {agent_id}"
-        r = subprocess.run(["git", "commit", "-q", "-m", msg], cwd=str(wt), env=env, capture_output=True, text=True)
-        committed = r.returncode == 0
-    git("worktree", "remove", "--force", str(wt), check=False)
+    if wt is not None:
+        # Orchestrator, not the agent, turns edits into a commit.
+        status = git("status", "--porcelain", cwd=wt)
+        if status.strip() and report.get("kind") == "pr" and not CONFIG["lanes"][lane].get("read_only"):
+            git("add", "-A", cwd=wt)
+            env = {**os.environ, "GIT_AUTHOR_NAME": f"swarm-{agent_id}", "GIT_AUTHOR_EMAIL": f"{agent_id}@swarm.invalid",
+                   "GIT_COMMITTER_NAME": "swarm-queue", "GIT_COMMITTER_EMAIL": "queue@swarm.invalid"}
+            msg = f"[{lane}] {report.get('title', 'change')}\n\n{report.get('summary', '')}\n\nagent: {agent_id}"
+            r = subprocess.run(["git", "commit", "-q", "-m", msg], cwd=str(wt), env=env, capture_output=True, text=True)
+            committed = r.returncode == 0
+        git("worktree", "remove", "--force", str(wt), check=False)
+    else:
+        committed = git("rev-list", "--count", f"{base}..{branch}", check=False).strip() not in ("", "0")
     return {"id": agent_id, "lane": lane, "focus": focus, "branch": branch, "rc": rc, "committed": committed,
             "report": report, "cost_usd": result.get("total_cost_usd", 0.0), "turns": result.get("num_turns"),
-            "seconds": round(time.time() - t0), "audit": str(raw), "dirty_without_pr": bool(status.strip()) and not committed}
+            "seconds": seconds or round((result.get("duration_ms") or 0) / 1000), "audit": str(raw),
+            "dirty_without_pr": bool(status.strip()) and not committed}

@@ -1,0 +1,10 @@
+Meeting: Platform standup — incident follow-up
+Date: November 3, 2026
+Attendees: Iris Vance (Eng Manager), Tobias Reed (SRE), Mona Clarke (Backend)
+
+[0:00:04] Iris Vance: Morning. One item today: do we roll back the cache change or patch forward?
+[0:00:31] Tobias Reed: The p99 latency doubled after Thursday's deploy. Rolling back is ten minutes.
+[0:00:58] Mona Clarke: Patching forward is a one-line config fix. I'd rather not lose the memory savings.
+[0:01:22] Tobias Reed: If the patch isn't out by noon I want the rollback.
+[0:01:40] Iris Vance: Fine. Mona patches by noon; Tobias rolls back at noon if it isn't merged.
+[0:01:52] Mona Clarke: Works for me.

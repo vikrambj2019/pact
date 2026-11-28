@@ -1,0 +1,3 @@
+# Merge queue: shared test files take both sides instead of conflicting (union merge).
+enterprise/tests/*.py merge=union
+social/tests/*.py merge=union

@@ -1,0 +1,75 @@
+{
+  "note": "Guardrails. Agents can neither read nor change this file: swarm/ is excluded from their checkouts and is a forbidden path in G0.",
+  "integration_branch": "swarm/main",
+  "candidate_prefix": "swarm/cand/",
+  "target_paths": ["enterprise/ingest.py"],
+  "g6_human_paths": [
+    "enterprise/summarize.py", "enterprise/consistency.py", "enterprise/llm.py",
+    "social/classify.py", "social/normalize.py", "social/reconcile.py", "social/reconcile_fast.py", "social/llm.py",
+    "enterprise/run.py", "enterprise/run_fast.py"
+  ],
+  "sensitive_sources": [
+    "enterprise/evals/sources/real-01-email-alpha-evolve.txt",
+    "enterprise/evals/sources/real-02-email-benefit-expense-chain.txt",
+    "enterprise/evals/sources/real-03-meeting-tgov-status.txt",
+    "enterprise/evals/sources/long-01-leadership-clinical-intelligence.txt"
+  ],
+  "agent_checkout_excludes": [
+    "/archive/", "/swarm/", "/docs/", "/enterprise/app/", "/render.yaml",
+    "/enterprise/evals/summaries.md",
+    "/enterprise/evals/sources/real-*", "/enterprise/evals/sources/long-*",
+    "/enterprise/evals/gold/real-*", "/enterprise/evals/gold/long-*",
+    "/enterprise/evals/outputs/real-*", "/enterprise/evals/outputs/long-*",
+    "/enterprise/pipeline/tests/fixtures/ent-04-*", "/enterprise/pipeline/tests/fixtures/ent-05-*",
+    "/enterprise/pipeline/tests/fixtures/ent-06-*", "/enterprise/pipeline/tests/fixtures/ent-07-*"
+  ],
+  "policy": {
+    "allowed_paths": ["enterprise/*.py", "social/*.py", "enterprise/tests/*", "social/tests/*"],
+    "forbidden_paths": ["swarm/*", "archive/*", ".git*", ".github/*", "render.yaml", "enterprise/evals/gold/*",
+                        "enterprise/evals/sources/*", "enterprise/app/*", "*.env", "*.pem", "*.key"],
+    "max_added_lines_per_file": 250,
+    "max_added_lines_total": 400,
+    "url_allowlist": [],
+    "email_domain_allowlist": ["example.com", "example.org", "acme.com", "dummycompany.com"]
+  },
+  "gates": {
+    "g2_min_effect": 0.005,
+    "g3_queries_per_lane_per_run": 3
+  },
+  "budget": {
+    "max_turns_per_agent": 40,
+    "max_usd_per_agent": 3.0,
+    "max_usd_per_run": 25.0,
+    "model": "sonnet"
+  },
+  "agent_tools": {
+    "allowed": ["Read", "Grep", "Glob", "Edit", "Write",
+                "Bash(python3 -m pytest:*)", "Bash(python3 deck_view.py:*)", "Bash(git diff:*)", "Bash(git status:*)"],
+    "disallowed": ["WebFetch", "WebSearch", "Agent", "Task", "NotebookEdit", "Skill"]
+  },
+  "lanes": {
+    "correctness": {
+      "mission": "Find real bugs in the parsing and pipeline code: crashes, silent wrong output, edge cases that drop or merge messages, wrong speaker attribution. Fix one bug with a regression test.",
+      "focus": ["enterprise/ingest.py email thread splitting and header parsing",
+                "enterprise/ingest.py transcript turn detection and source-type detection",
+                "social/normalize.py and social/models.py input validation",
+                "enterprise/consistency.py candidate-pair building (code only, not prompts)"]
+    },
+    "data_integrity": {
+      "mission": "Check that every input format the product claims to accept is parsed into the right messages, authors and audience. Find formats or variants that lose data, and fix one.",
+      "focus": ["meeting transcripts in formats other than the Teams export (e.g. bracketed timestamps)",
+                "email threads: quoted replies, forwards, missing headers, observers vs speakers",
+                "chat exports: WhatsApp Android vs iOS formats, multi-line messages, system lines"]
+    },
+    "optimization": {
+      "mission": "Raise the parser's benchmark score with a small, general change. Measure before and after with deck_view.py. No measured gain, no change.",
+      "focus": ["the lowest-scoring cases on the visible deck",
+                "generalising a parser branch so near-variants of a format also parse"]
+    },
+    "uncertainty": {
+      "mission": "Read-only. Review findings already on the board and say which rest on thin evidence (one example, an untested assumption). Do not edit code.",
+      "focus": ["claims on the board"],
+      "read_only": true
+    }
+  }
+}

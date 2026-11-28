@@ -20,3 +20,7 @@ mvp1_c2c/pact-evals/results/
 .DS_Store
 mvp1_b2e/input/
 enterprise/app/sessions/
+
+# Swarm runtime (boards, audit logs, verdicts)
+swarm/runs/
+.pytest_cache/

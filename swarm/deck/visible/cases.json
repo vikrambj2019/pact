@@ -1,0 +1,378 @@
+{
+ "note": "Visible deck. Gold for chats, emails and Teams meetings was checked against independent counts (WhatsApp line count, From: headers, Teams speaker headers merged for consecutive repeats). Two bracketed-time transcripts are hand-labelled; the current parser returns 0 messages on them.",
+ "cases": [
+  {
+   "id": "chat-ent-01-easy-cutover",
+   "source": "sources/chat-ent-01-easy-cutover.txt",
+   "gold": {
+    "n_messages": 39,
+    "speakers": [
+     "Priya",
+     "Hannah",
+     "Dev",
+     "Marcus",
+     "Elena",
+     "Tom"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "chat-ent-02-medium-support-ai",
+   "source": "sources/chat-ent-02-medium-support-ai.txt",
+   "gold": {
+    "n_messages": 53,
+    "speakers": [
+     "Rhea",
+     "Keiko",
+     "Jonas",
+     "Luis",
+     "Amira",
+     "Ben"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "chat-ent-03-hard-data-platform",
+   "source": "sources/chat-ent-03-hard-data-platform.txt",
+   "gold": {
+    "n_messages": 101,
+    "speakers": [
+     "Sofia",
+     "Colleen",
+     "Raj",
+     "Gareth",
+     "Imani",
+     "Dmitri",
+     "Wei"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "chat-ent-04-hiking-trip",
+   "source": "sources/chat-ent-04-hiking-trip.txt",
+   "gold": {
+    "n_messages": 75,
+    "speakers": [
+     "Maya",
+     "Leo",
+     "Sam",
+     "Priya",
+     "Arjun",
+     "Nora"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "chat-ent-05-medium-feature-priority",
+   "source": "sources/chat-ent-05-medium-feature-priority.txt",
+   "gold": {
+    "n_messages": 50,
+    "speakers": [
+     "Alex",
+     "Beth",
+     "Cam",
+     "Dana",
+     "Eli"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "ent-08-email-vendor-private-note",
+   "source": "sources/ent-08-email-vendor-private-note.txt",
+   "gold": {
+    "n_messages": 8,
+    "speakers": [
+     "Nair, Priya",
+     "Whitfield, Tom",
+     "Raman, Dev",
+     "Mendes, Carla",
+     "Okafor, Jun",
+     "Duarte, Ines"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "observers": [],
+    "subject": "Contract review pilot: vendor or build?"
+   }
+  },
+  {
+   "id": "ent-09-email-offsite-reversal-forward",
+   "source": "sources/ent-09-email-offsite-reversal-forward.txt",
+   "gold": {
+    "n_messages": 9,
+    "speakers": [
+     "Hale, Rosa",
+     "Pike, Andre",
+     "Soto, Marguerite",
+     "Grant, Wei-Ling",
+     "Bose, Anil",
+     "Okoye, Dana"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "observers": [
+     "Frey, Nate"
+    ],
+    "subject": "Q1 team offsite: Austin or Denver?"
+   }
+  },
+  {
+   "id": "ent-10-meeting-golive-decision",
+   "source": "sources/ent-10-meeting-golive-decision.txt",
+   "gold": {
+    "n_messages": 25,
+    "speakers": [
+     "Reyes, Camila",
+     "Lindqvist, Erik",
+     "Tran, Mei",
+     "Voss, Jonas",
+     "Abara, Nneka"
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "ent-11-meeting-vendor-pilot-checks",
+   "source": "sources/ent-11-meeting-vendor-pilot-checks.txt",
+   "gold": {
+    "n_messages": 43,
+    "speakers": [
+     "Hartwell, Rena",
+     "Osei, Daniel",
+     "Pereira, Lucia",
+     "Brandt, Kiran",
+     "Nakamura, Sam",
+     "Varga, Anika"
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "ent-12-meeting-offsite-ignored-point",
+   "source": "sources/ent-12-meeting-offsite-ignored-point.txt",
+   "gold": {
+    "n_messages": 21,
+    "speakers": [
+     "Reyes, Tomas",
+     "Park, Owen",
+     "Haddad, Leila",
+     "Dubois, Cam",
+     "Albrecht, Nina"
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "hiking-01-simple",
+   "source": "sources/hiking-01-simple.txt",
+   "gold": {
+    "n_messages": 60,
+    "speakers": [
+     "Sam",
+     "Alex",
+     "Priya",
+     "Jordan",
+     "Maya",
+     "Leo"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "hiking-02-one-dispute",
+   "source": "sources/hiking-02-one-dispute.txt",
+   "gold": {
+    "n_messages": 66,
+    "speakers": [
+     "Sam",
+     "Alex",
+     "Priya",
+     "Jordan",
+     "Maya",
+     "Leo"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "hiking-03-shifting-constraints",
+   "source": "sources/hiking-03-shifting-constraints.txt",
+   "gold": {
+    "n_messages": 80,
+    "speakers": [
+     "Sam",
+     "Alex",
+     "Priya",
+     "Jordan",
+     "Maya",
+     "Leo"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "hiking-04-interleaved-threads",
+   "source": "sources/hiking-04-interleaved-threads.txt",
+   "gold": {
+    "n_messages": 96,
+    "speakers": [
+     "Sam",
+     "Alex",
+     "Priya",
+     "Jordan",
+     "Maya",
+     "Leo"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "hiking-05-chaos",
+   "source": "sources/hiking-05-chaos.txt",
+   "gold": {
+    "n_messages": 123,
+    "speakers": [
+     "Sam",
+     "Alex",
+     "Jordan",
+     "Priya",
+     "Maya",
+     "Leo"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "office-relocation-01",
+   "source": "sources/office-relocation-01.eml",
+   "gold": {
+    "n_messages": 4,
+    "speakers": [
+     "James Whitfield",
+     "Derek Huang",
+     "Alicia Monroe"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "observers": [
+     "leadership@acme.com"
+    ],
+    "subject": "NYC office \u2014 lease decision needed by Oct 31"
+   }
+  },
+  {
+   "id": "vendor-selection-01",
+   "source": "sources/vendor-selection-01.eml",
+   "gold": {
+    "n_messages": 8,
+    "speakers": [
+     "Sarah Chen",
+     "Priya Nair",
+     "Marcus Webb",
+     "Tom Okafor"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "observers": [
+     "decision-team@acme.com"
+    ],
+    "subject": "Vendor selection \u2014 CRM platform decision"
+   }
+  },
+  {
+   "id": "budget-review-q4",
+   "source": "sources/budget-review-q4.txt",
+   "gold": {
+    "n_messages": 17,
+    "speakers": [
+     "Lena Schwartz",
+     "Dev Patel",
+     "Omar Farouk",
+     "Rachel Kim"
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   },
+   "note": "hand-labelled: 17 bracketed-time turns, no consecutive repeats"
+  },
+  {
+   "id": "product-roadmap-q1-meeting",
+   "source": "sources/product-roadmap-q1-meeting.txt",
+   "gold": {
+    "n_messages": 23,
+    "speakers": [
+     "Rachel Kim",
+     "Dev Patel",
+     "Chris Abara",
+     "Nina Torres",
+     "Lena Schwartz"
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   },
+   "note": "hand-labelled: 23 bracketed-time turns"
+  }
+ ]
+}

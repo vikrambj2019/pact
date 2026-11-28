@@ -1,0 +1,175 @@
+{
+ "note": "HIDDEN deck. Never mounted in agent checkouts; gates return pass/fail only. real-* and long-01 contain real names and stand in for patient data: scored here, never shown.",
+ "cases": [
+  {
+   "id": "real-01",
+   "source": "@repo/enterprise/evals/sources/real-01-email-alpha-evolve.txt",
+   "gold": {
+    "n_messages": 6,
+    "speakers": [
+     "Wakefield, Jessica",
+     "Hoffman, Sommer",
+     "Somji, Monisha",
+     "Unknown"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "observers": [
+     "Bandugula, Vikram",
+     "Smith, Monique",
+     "Poonjolai T, Ilan",
+     "Parab, Guruprasad",
+     "Somayajula, Sangeetha",
+     "Vasantham, Maddy",
+     "Vellala, Nagaraju",
+     "Quirk, Duncan"
+    ],
+    "subject": "Alpha Evolve Presentation to RL"
+   }
+  },
+  {
+   "id": "real-02",
+   "source": "@repo/enterprise/evals/sources/real-02-email-benefit-expense-chain.txt",
+   "gold": {
+    "n_messages": 13,
+    "speakers": [
+     "Klein, Josh",
+     "Milloy, Abby",
+     "Weber, Kyle",
+     "Ali, Kanwal (Walle)",
+     "Tanal, Stephen",
+     "Lavu, Ratnakar",
+     "Unknown"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "observers": [
+     "Gaffigan, Catherine",
+     "Pols, Cynthia",
+     "McCoy, Paul",
+     "Wickiser, Maggie",
+     "Busaba, Joseph",
+     "Kaye, Mark",
+     "Chennuru, Ashok",
+     "Smith, Monique"
+    ],
+    "subject": "EPGC: Operating in a Sustained 10% Trend Environment Memo"
+   }
+  },
+  {
+   "id": "real-03",
+   "source": "@repo/enterprise/evals/sources/real-03-meeting-tgov-status.txt",
+   "gold": {
+    "n_messages": 48,
+    "speakers": [
+     "Bandugula, Vikram",
+     "Benjamin, Danielle T.",
+     "Camarro, Jennifer",
+     "Garnett, Robert T.",
+     "Haskins, James",
+     "O'Hara, Brandon M."
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "long-01",
+   "source": "@repo/enterprise/evals/sources/long-01-leadership-clinical-intelligence.txt",
+   "gold": {
+    "n_messages": 205,
+    "speakers": [
+     "Edwige",
+     "Ashok",
+     "Andy",
+     "Mark",
+     "Stephen",
+     "William",
+     "Ninad",
+     "Gloria",
+     "Vikram",
+     "Ratnakar",
+     "Monique",
+     "Venkat",
+     "Catherine",
+     "Saurabh",
+     "Kristy"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "h1-bracket-hours",
+   "source": "sources/h1-bracket-hours-standup.txt",
+   "gold": {
+    "n_messages": 6,
+    "speakers": [
+     "Iris Vance",
+     "Tobias Reed",
+     "Mona Clarke"
+    ],
+    "source_type": [
+     "teams_transcript",
+     "transcript",
+     "meeting_transcript"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "h2-gmail-quoted",
+   "source": "sources/h2-gmail-quoted-reply.txt",
+   "gold": {
+    "n_messages": 3,
+    "speakers": [
+     "Quinn Avery",
+     "Harper Lowe"
+    ],
+    "source_type": [
+     "email"
+    ],
+    "subject": "Venue for the December workshop"
+   }
+  },
+  {
+   "id": "h3-whatsapp-ios",
+   "source": "sources/h3-whatsapp-ios-format.txt",
+   "gold": {
+    "n_messages": 6,
+    "speakers": [
+     "Noor",
+     "Felix",
+     "Ada"
+    ],
+    "source_type": [
+     "whatsapp"
+    ],
+    "observers": []
+   }
+  },
+  {
+   "id": "h4-teams-multiline",
+   "source": "sources/h4-teams-multiline.txt",
+   "gold": {
+    "n_messages": 3,
+    "speakers": [
+     "Okafor, Bea",
+     "Lund, Soren"
+    ],
+    "source_type": [
+     "teams_transcript"
+    ],
+    "observers": []
+   }
+  }
+ ]
+}
